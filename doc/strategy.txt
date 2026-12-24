@@ -2,26 +2,28 @@
 // STRATEGY
 ////////////////////////////////////////////////////////////////////////////////
 
-     -- [_] EXISTING WASM.
+-- [_] NEW WASM.
 
-            -- [_] FRACTAL WASM.
+        -- [_] BREAKOUT - Discrete Hit-Testing.
 
-        -- [_] NEW WASM.
+            -- [_] TURBO C++ NON BGI LOOK AND FEEL.
 
-              -- [_] BREAKOUT - Discrete Hit-Testing.
+            -- [_] RESTFUL UNIT TESTING.
 
-                  -- [_] TURBO C++ NON BGI LOOK AND FEEL.
+-- [_] HTTP RESTFUL.
 
-                  -- [_] RESTFUL UNIT TESTING.
+    -- [_] EXISTING REST / FRACTAL.
 
-        -- [_] HTTP RESTFUL.
+    -- [_] EXISTING REST / SHORTEST PATH.
 
-            -- [_] EXISTING REST / FRACTAL.
+    -- [_] EXISTING REST / XLS.
 
-            -- [_] EXISTING REST / SHORTEST PATH.
+    -- [_] EXISTING REST / CSV.
 
-            -- [_] EXISTING REST / XLS.
+-- [_] EXISTING WASM.
 
-            -- [_] EXISTING REST / CSV.
+            -- [_] CREATE ALGORITHM WASM MODULE
+
+            -- [_] CREATE FRACTAL WASM MODULE.
 
 ////////////////////////////////////////////////////////////////////////////////
