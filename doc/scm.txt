@@ -46,6 +46,39 @@ cargo metadata --no-deps --format-version 1
 //////////////////////////////////////////////////////////
 // RUST DEV
 //////////////////////////////////////////////////////////
+# UPDATED toml
+[workspace]
+resolver = "2"
+members = [
+    "crates/engine_core",
+    "crates/wasm_engine",
+    "crates/rest_api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+# Shared pure-Rust core (optional, avoids duplicating fractals/physics)
+cargo new --lib crates/engine_core
+
+# Wasm showcase library (cdylib for `wasm-pack build --target web`)
+cargo new --lib crates/wasm_engine
+
+# REST server binary (bin for `cargo build --release`)
+cargo new --bin crates/rest_api
+
+## CHECK WORKSPACE INTEGRITY
+cargo metadata --no-deps --format-version 1
+
+cargo check --workspace --offline
+
+cargo check --workspace --all-targets
+
+cargo test --workspace
+
+cargo check -p wasm_engine --target wasm32-unknown-unknown
+
 
 //////////////////////////////////////////////////////////
 // DOCKER
@@ -57,6 +90,8 @@ cargo metadata --no-deps --format-version 1
 
 git add * 
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.0]" -m"1) empty repo"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.1]" -m"1) empty workspace"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.2]" -m"1) empty crates/projects"
 git push
 git pull
 
