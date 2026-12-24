@@ -23,8 +23,8 @@ RUN apk add --no-cache ca-certificates libgcc
 ENV RUST_LOG=info,rust_ping_api=info,rust_demo_001=info,tower_http=info
 
 # Copy compiled binary from builder
-COPY --from=builder /app/target/release/rust-ping-api /app/rust-ping-api
+COPY --from=builder /app/target/release/rest_api /app/rest_api
 
 EXPOSE 8080
 
-CMD ["./rust-ping-api"]
+CMD ["./rest_api"]
