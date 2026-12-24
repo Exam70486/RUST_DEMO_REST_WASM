@@ -314,6 +314,7 @@ git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.2]" -m"1) empty crates/pro
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.3]" -m"1) rest_api crate/project"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.4]" -m"1) wasm_engine crate/project"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.5]" -m"1) wasm_engine algorithm module"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.6]" -m"1) wasm_engine fracal module"
 git push
 git pull
 
