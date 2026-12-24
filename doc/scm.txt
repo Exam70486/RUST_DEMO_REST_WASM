@@ -75,10 +75,9 @@ cargo check --workspace --offline
 
 cargo check --workspace --all-targets
 
-cargo test --workspace
-
 cargo check -p wasm_engine --target wasm32-unknown-unknown
 
+cargo test --workspace
 
 //////////////////////////////////////////////////////////
 // DOCKER
