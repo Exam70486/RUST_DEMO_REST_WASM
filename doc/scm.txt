@@ -11,6 +11,43 @@ git remote add origin https://github.com/aperezNWO/RUST_DEMO_REST_WASM.git
 git push -u origin main
 
 //////////////////////////////////////////////////////////
+// RUST SETUP
+//////////////////////////////////////////////////////////
+## INSTALL RUST ON UBUNTU
+sudo apt update && sudo apt install -y build-essential curl ca-certificates pkg-config libssl-dev
+
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+
+source "$HOME/.cargo/env"
+
+rustup component add clippy rustfmt rust-analyzer
+
+rustup target add wasm32-unknown-unknown
+
+rustc --version
+cargo --version
+
+
+## Create Cargo.toml at the repository root:
+[workspace]
+resolver = "2"
+members = []
+
+## Add a Minimal .gitignore
+/target
+crates/*/pkg/
+.env
+*.log
+
+## Verify Cargo Recognizes the Workspace
+cargo metadata --no-deps --format-version 1
+
+
+//////////////////////////////////////////////////////////
+// RUST DEV
+//////////////////////////////////////////////////////////
+
+//////////////////////////////////////////////////////////
 // DOCKER
 //////////////////////////////////////////////////////////
 
