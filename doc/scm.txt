@@ -256,7 +256,9 @@ cargo run
 
 ## BUILD CODE
 cargo install wasm-pack
-wasm-pack build --target web            
+cargo check -p wasm_engine --target wasm32-unknown-unknown
+wasm-pack build crates/wasm_engine --target web       
+wasm-pack build --target web  
 
 ## TEST CODE
 cargo clean
@@ -311,6 +313,7 @@ git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.1]" -m"1) empty workspace"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.2]" -m"1) empty crates/projects"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.3]" -m"1) rest_api crate/project"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.4]" -m"1) wasm_engine crate/project"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.5]" -m"1) wasm_engine crate/project"
 git push
 git pull
 
