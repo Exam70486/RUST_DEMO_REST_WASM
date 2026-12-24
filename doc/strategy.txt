@@ -1,0 +1,27 @@
+////////////////////////////////////////////////////////////////////////////////
+// STRATEGY
+////////////////////////////////////////////////////////////////////////////////
+
+     -- [_] EXISTING WASM.
+
+            -- [_] FRACTAL WASM.
+
+        -- [_] NEW WASM.
+
+              -- [_] BREAKOUT - Discrete Hit-Testing.
+
+                  -- [_] TURBO C++ NON BGI LOOK AND FEEL.
+
+                  -- [_] RESTFUL UNIT TESTING.
+
+        -- [_] HTTP RESTFUL.
+
+            -- [_] EXISTING REST / FRACTAL.
+
+            -- [_] EXISTING REST / SHORTEST PATH.
+
+            -- [_] EXISTING REST / XLS.
+
+            -- [_] EXISTING REST / CSV.
+
+////////////////////////////////////////////////////////////////////////////////
