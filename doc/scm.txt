@@ -46,6 +46,7 @@ cargo metadata --no-deps --format-version 1
 //////////////////////////////////////////////////////////
 // RUST DEV
 //////////////////////////////////////////////////////////
+<<<<<<< HEAD
 # UPDATED toml
 [workspace]
 resolver = "2"
@@ -79,6 +80,8 @@ cargo test --workspace
 
 cargo check -p wasm_engine --target wasm32-unknown-unknown
 
+=======
+>>>>>>> 272929e615c1510c215cf40e92e5d9e7d1a1c873
 
 //////////////////////////////////////////////////////////
 // DOCKER
