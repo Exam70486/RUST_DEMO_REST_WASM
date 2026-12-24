@@ -1,0 +1,4 @@
+/target
+crates/*/pkg/
+.env
+*.log
