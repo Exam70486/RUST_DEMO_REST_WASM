@@ -81,7 +81,7 @@ cargo test --workspace
 
 
 //////////////////////////////////////////////////////////
-// RUST DEV
+// RUST DEV - HTTP REST
 //////////////////////////////////////////////////////////
 
 # Check code for syntax errors without compiling
@@ -250,6 +250,22 @@ cargo run
 
 7) irm "http://localhost:8080/health"
 
+//////////////////////////////////////////////////////
+// REST DEV - WASM
+//////////////////////////////////////////////////////
+
+## BUILD CODE
+cargo install wasm-pack
+wasm-pack build --target web            
+
+## TEST CODE
+cargo clean
+cargo tree -p wasm-bindgen-test
+cargo update -p wasm-bindgen-test
+
+wasm-pack test --headless --chrome
+
+wasm-pack test --headless --chrome --test fractal_tests
 
 //////////////////////////////////////////////////////
 // DOCKER
@@ -294,6 +310,7 @@ git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.0]" -m"1) empty repo"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.1]" -m"1) empty workspace"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.2]" -m"1) empty crates/projects"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.3]" -m"1) rest_api crate/project"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.4]" -m"1) wasm_engine crate/project"
 git push
 git pull
 
