@@ -44,7 +44,7 @@ cargo metadata --no-deps --format-version 1
 
 
 //////////////////////////////////////////////////////////
-// RUST DEV
+// RUST SETUP - DEV
 //////////////////////////////////////////////////////////
 # UPDATED toml
 [workspace]
@@ -79,9 +79,211 @@ cargo check -p wasm_engine --target wasm32-unknown-unknown
 
 cargo test --workspace
 
+
 //////////////////////////////////////////////////////////
+// RUST DEV
+//////////////////////////////////////////////////////////
+
+# Check code for syntax errors without compiling
+## a temp folder "target" is created aside "C:\Rust\" folder
+cargo check
+
+      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+
+## Build release binary locally
+cargo build --release
+
+## Run locally in debug mode
+cargo run
+
+/////////////////////////////////////////////////////////////
+# Test service endpoint
+/////////////////////////////////////////////////////////////
+
+## POWERSHELL
+1) iwr http://localhost:8080/ping -UseBasicParsing
+
+    StatusCode        : 204
+    StatusDescription : No Content
+    Content           : {}
+    RawContent        : HTTP/1.1 204 No Content
+                        vary: origin, access-control-request-method, access-control-request-headers
+                        access-control-allow-origin: *
+                        Date: Sat, 29 Aug 2026 08:29:51 GMT
+
+
+    Headers           : {[vary, origin, access-control-request-method, access-control-request-headers],
+                        [access-control-allow-origin, *], [Date, Sat, 29 Aug 2026 08:29:51 GMT]}
+    RawContentLength  : 0
+
+   curl http://localhost:8080/ping
+
+
+        Advertencia de seguridad: riesgo de ejecución de script
+        Invoke-WebRequest analiza el contenido de la página web. El código de script de la página web se puede ejecutar cuando se
+        analiza la página.
+            ACCIÓN RECOMENDADA:
+            Usa el modificador -UseBasicParsing para evitar la ejecución de código de script.
+
+            ¿Quieres continuar?
+
+        [S] Sí  [O] Sí a todo  [N] No  [T] No a todo  [U] Suspender  [?] Ayuda (el valor predeterminado es "N"): s
+
+
+        StatusCode        : 204
+        StatusDescription : No Content
+        Content           : {}
+        RawContent        : HTTP/1.1 204 No Content
+                            vary: origin, access-control-request-method, access-control-request-headers
+                            access-control-allow-origin: *
+                            Date: Sat, 29 Aug 2026 06:47:21 GMT
+
+
+        Headers           : {[vary, origin, access-control-request-method, access-control-request-headers],
+                            [access-control-allow-origin, *], [Date, Sat, 29 Aug 2026 06:47:21 GMT]}
+        RawContentLength  : 0
+
+2) irm "http://localhost:8080/GenerateRandomVertex_Rust"
+
+    [6,15]|[21,18]|[9,1]|[11,2]|[12,5]|[4,9]|[13,6]|[18,19]|[20,14]■{0,0,14,13,0,6,0,0,0}|{0,0,20,18,0,0,14,0,4}|{14,20,0,0,0,9,6,0,0}|{13,18,0,0,0,0,0,0,15}|{0,0,0,0,0,0,0,0,12}|{6,0,9,0,0,0,9,0,0}|{0,14,6,0,0,9,0,13,10}|{0,0,0,0,0,0,13,0,0}|{0,4,0,15,12,0,10,0,0}■00<[6;15]>-00-<br/>01<[21;18]>-29-[0;5]≡[5;6]≡[6;1]≡<br/>02<[9;1]>-14-[0;2]≡<br/>03<[11;2]>-13-[0;3]≡<br/>04<[12;5]>-37-[0;5]≡[5;6]≡[6;8]≡[8;4]≡<br/>05<[4;9]>-06-[0;5]≡<br/>06<[13;6]>-15-[0;5]≡[5;6]≡<br/>07<[18;19]>-28-[0;5]≡[5;6]≡[6;7]≡<br/>08<[20;14]>-25-[0;5]≡[5;6]≡[6;8]≡
+
+3) irm "http://localhost:8080/api/fractals/generate?kind=3&max_iterations=500"
+
+   (irm "http://localhost:8080/api/fractals/generate?kind=3").Count
+
+   71012
+
+3) curl "http://localhost:8080/api/data/getAllLogs"
+
+        Advertencia de seguridad: riesgo de ejecución de script
+        Invoke-WebRequest analiza el contenido de la página web. El código de script de la página web se puede ejecutar cuando se
+        analiza la página.
+            ACCIÓN RECOMENDADA:
+            Usa el modificador -UseBasicParsing para evitar la ejecución de código de script.
+
+            ¿Quieres continuar?
+
+        [S] Sí  [O] Sí a todo  [N] No  [T] No a todo  [U] Suspender  [?] Ayuda (el valor predeterminado es "N"): s
+
+
+        StatusCode        : 200
+        StatusDescription : OK
+        Content           : [{"id_column":175781,"page_name":"PAGE_ANGULAR_DEMO_INDEX","access_date":"2026-08-29 02:55:09","ip_val
+                            ue":"179.50.15.34"},{"id_column":175780,"page_name":"PAGE_ANGULAR_DEMO_INDEX","access_date":"2026-...
+        RawContent        : HTTP/1.1 200 OK
+                            vary: origin, access-control-request-method, access-control-request-headers
+                            access-control-allow-origin: *
+                            Content-Length: 12357
+                            Content-Type: application/json
+                            Date: Sat, 29 Aug 2...
+        Forms             : {}
+        Headers           : {[vary, origin, access-control-request-method, access-control-request-headers],
+                            [access-control-allow-origin, *], [Content-Length, 12357], [Content-Type, application/json]...}
+        Images            : {}
+        InputFields       : {}
+        Links             : {}
+        ParsedHtml        : mshtml.HTMLDocumentClass
+        RawContentLength  : 12357
+
+4) iwr http://localhost:8080/api/data/getAllPersons -UseBasicParsing
+
+        StatusCode        : 200
+        StatusDescription : OK
+        Content           : [{"id_column":1,"ciudad":"USA","nombre_completo":"Pablo Alejandro PÃ©rez
+                            Acosta"},{"id_column":2,"ciudad":"BOGOTA","nombre_completo":"HernÃ¡n GutiÃ©rrez
+                            Bernal"},{"id_column":3,"ciudad":"BOGOTA","nomb...
+        RawContent        : HTTP/1.1 200 OK
+                            vary: origin, access-control-request-method, access-control-request-headers
+                            access-control-allow-origin: *
+                            Content-Length: 1756
+                            Content-Type: application/json
+                            Date: Sat, 29 Aug 20...
+        Forms             :
+        Headers           : {[vary, origin, access-control-request-method, access-control-request-headers],
+                            [access-control-allow-origin, *], [Content-Length, 1756], [Content-Type, application/json]...}
+        Images            : {}
+        InputFields       : {}
+        Links             : {}
+        ParsedHtml        :
+        RawContentLength  : 1756
+
+5) iwr http://localhost:8080/api/version/rust -UseBasicParsing
+
+    StatusCode        : 200
+    StatusDescription : OK
+    Content           : {"rust_version":"Edition 2021"}
+    RawContent        : HTTP/1.1 200 OK
+                        vary: origin, access-control-request-method, access-control-request-headers
+                        access-control-allow-origin: *
+                        Content-Length: 31
+                        Content-Type: application/json
+                        Date: Sat, 12 Sep 2026...
+    Forms             :
+    Headers           : {[vary, origin, access-control-request-method, access-control-request-headers],
+                        [access-control-allow-origin, *], [Content-Length, 31], [Content-Type, application/json]...}
+    Images            : {}
+    InputFields       : {}
+    Links             : {}
+    ParsedHtml        :
+    RawContentLength  : 31
+
+6) iwr http://localhost:8080/api/version/server -UseBasicParsing
+
+
+    StatusCode        : 200
+    StatusDescription : OK
+    Content           : {"server_version":"0.1.0"}
+    RawContent        : HTTP/1.1 200 OK
+                        vary: origin, access-control-request-method, access-control-request-headers
+                        access-control-allow-origin: *
+                        Content-Length: 26
+                        Content-Type: application/json
+                        Date: Sat, 12 Sep 2026...
+    Forms             :
+    Headers           : {[vary, origin, access-control-request-method, access-control-request-headers],
+                        [access-control-allow-origin, *], [Content-Length, 26], [Content-Type, application/json]...}
+    Images            : {}
+    InputFields       : {}
+    Links             : {}
+    ParsedHtml        :
+    RawContentLength  : 26
+
+7) irm "http://localhost:8080/health"
+
+
+//////////////////////////////////////////////////////
 // DOCKER
-//////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
+
+# Build Docker image
+docker build -t rust-ping-api .
+
+# Run Docker container (optional)
+docker run -d -p 8080:8080 --name rust-service rust-ping-api
+
+#  create a tag previous to publish
+docker tag rust-ping-api:latest apereznwogmail/rust-ping-api:latest
+
+# log into docker for publish
+# docker login ==> direct command if docker desktop is running on the contrary use 4.2)
+## remote login
+   get PAT from https://app.docker.com/accounts/apereznwogmail/settings/personal-access-tokens
+   echo "YOUR_PAT_HERE" | docker login --username apereznwogmail --password-stdin
+   ## must return 'Login Succeeded' on both cases
+
+# publish in docker hub
+# https://hub.docker.com/
+docker push apereznwogmail/rust-ping-api:latest
+
+# This removes all stopped containers, unused networks, and dangling images
+docker system prune -a --volumes -f
+
+# This clears out hidden build caches (crucial for freeing up space)
+docker builder prune -a -f
+
+# Check disk space (outside visual studio code ==> command line)
+dir c:
+38 dirs   6.217.875.456 bytes libres
 
 //////////////////////////////////////////////////////////
 // GIT
@@ -91,6 +293,7 @@ git add *
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.0]" -m"1) empty repo"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.1]" -m"1) empty workspace"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.2]" -m"1) empty crates/projects"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.3]" -m"1) rest_api crate/project"
 git push
 git pull
 
