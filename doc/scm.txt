@@ -317,6 +317,8 @@ git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.5]" -m"1) wasm_engine algo
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.6]" -m"1) wasm_engine fracal module"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.7]" -m"1) wasm_engine fractal module"
 git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.8]" -m"1) wasm_engine algorithm module"
+git commit -m"Application RUST_DEMO_REST_WASM - v[1.0.9]" -m"1) wasm_engine collision module"
+
 git push
 git pull
 

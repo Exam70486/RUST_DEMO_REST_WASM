@@ -3,5 +3,8 @@ resolver = "2"
 members = ["crates/engine_core", "crates/rest_api", "crates/wasm_engine"]
 
 [workspace.package]
-version = "0.1.0"
-edition = "2021"
+#version = "0.1.0"
+#edition = "2021"
+description = "Shared workspace metadata"
+repository = "https://github.com/<your-org>/RUST_DEMO_REST_WASM"
+#license = "MIT"
