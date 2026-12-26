@@ -1,8 +1,17 @@
+use wasm_bindgen::prelude::*;
+
 // crates/wasm_engine/src/lib.rs
 mod fractals;
-
 use fractals::{CANVAS_HEIGHT, CANVAS_WIDTH};
-use wasm_bindgen::prelude::*;
+
+pub mod algorithms;
+pub use algorithms::run_random_dijkstra;
+
+/// JS/Angular-facing entry point exported by wasm-bindgen.
+#[wasm_bindgen]
+pub fn wasm_run_random_dijkstra() -> String {
+    algorithms::run_random_dijkstra()
+}
 
 #[wasm_bindgen]
 pub struct FractalEngine {
